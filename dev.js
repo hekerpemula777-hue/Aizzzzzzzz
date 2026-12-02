@@ -1,0 +1,18 @@
+const $=id=>document.getElementById(id);
+const api=async(url,opt={})=>{const r=await fetch(url,{credentials:"same-origin",headers:{"Content-Type":"application/json",...(opt.headers||{})},...opt});if(!r.ok){let d={};try{d=await r.json()}catch{}throw Error(d.error||"Permintaan gagal")}return r.headers.get("content-type")?.includes("json")?r.json():r};
+function toast(s){$("toast").textContent=s;$("toast").className="toast show";setTimeout(()=>$("toast").className="toast",2600)}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function item(type,x){const d=document.createElement("article");d.className="inbox-item";const date=new Date(x.created_at).toLocaleString("id-ID");d.innerHTML=`<b>${esc(type==="suggestions"?x.category:x.name)} · ${esc(x.name)}</b><small> &nbsp; ${date} · ${x.is_read?"Dibaca":"Baru"}</small><p>${esc(x.body)}</p>${type==="messages"?`<small>${esc(x.email)}</small>`:""}<div class="inbox-actions"><button class="btn btn-soft" data-read>${x.is_read?"Tandai baru":"Tandai dibaca"}</button><button class="btn btn-danger btn-soft" data-delete>Hapus</button></div>`;
+d.querySelector("[data-read]").onclick=()=>change(type,x.id,{read:!x.is_read});d.querySelector("[data-delete]").onclick=()=>{if(confirm("Hapus item ini?"))remove(type,x.id)};return d}
+async function change(t,id,data){try{await api(`/api/admin/inbox/${t}/${id}`,{method:"PATCH",body:JSON.stringify(data)});load()}catch(e){toast(e.message)}}
+async function remove(t,id){try{await api(`/api/admin/inbox/${t}/${id}`,{method:"DELETE"});load()}catch(e){toast(e.message)}}
+async function load(){try{const d=await api("/api/admin/overview");$("loginNotice").hidden=true;$("console").hidden=false;
+$("stUsers").textContent=d.stats.users;$("stSuggestions").textContent=d.stats.suggestions;$("stUnreadS").textContent=d.stats.unreadSuggestions;$("stMessages").textContent=d.stats.messages;
+$("sCount").textContent=`(${d.suggestions.length})`;$("mCount").textContent=`(${d.messages.length})`;
+for(const [id,type,rows] of [["suggestions","suggestions",d.suggestions],["messages","messages",d.messages]]){const el=$(id);el.textContent="";if(!rows.length){el.innerHTML='<div class="dev-empty">Belum ada data.</div>';continue}rows.forEach(x=>el.appendChild(item(type,x)))}
+$("users").textContent="";d.users.forEach(u=>{const e=document.createElement("div");e.className="dev-user";e.innerHTML=`<span><b>${esc(u.display_name)}</b> · @${esc(u.username)}</span><span class="muted">${esc(u.role)}</span>`;$("users").appendChild(e)});
+}catch(e){$("console").hidden=true;$("loginNotice").hidden=false}}
+$("refresh").onclick=load;$("backup").onclick=async()=>{try{const r=await fetch("/api/admin/backup");if(!r.ok)throw Error("Backup gagal atau sesi admin habis.");const blob=await r.blob(),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="devhub-backup.sqlite";a.click();URL.revokeObjectURL(a.href)}catch(e){toast(e.message)}};
+$("devLogout").onclick=async()=>{await fetch("/api/auth/logout",{method:"POST"});location.href="/"};
+$("pwForm").onsubmit=async e=>{e.preventDefault();try{await api("/api/admin/password",{method:"POST",body:JSON.stringify({oldPassword:$("oldPw").value,newPassword:$("newPw").value})});$("pwMsg").textContent="Password berhasil diperbarui.";$("pwForm").reset()}catch(err){$("pwMsg").textContent=err.message}};
+load();

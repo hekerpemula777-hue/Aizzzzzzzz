@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11142b"><title>DevHub Pro</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="ambient a"></div><div class="ambient b"></div>
+<header class="topbar glass">
+  <a class="brand" href="#home"><span class="brand-mark">D</span><span>DEVHUB<span class="muted">.PRO</span></span></a>
+  <div class="top-actions"><span id="welcome" class="muted">Workspace</span><button class="icon-btn" id="mobileMenu" aria-label="Buka menu">☰</button><a class="btn btn-soft" href="/dev.html">Developer panel ↗</a></div>
+</header>
+<div class="shell">
+  <aside class="sidebar glass" id="sidebar">
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-page="home"><span>⌂</span> Overview</button>
+    <button class="nav-item" data-page="tools"><span>⌘</span> Tools center <b class="nav-count">20+</b></button>
+    <button class="nav-item" data-page="profile"><span>◉</span> Profil saya</button>
+    <button class="nav-item" data-page="suggest"><span>✧</span> Saran & feedback</button>
+    <div class="side-bottom"><div class="user-mini"><div class="avatar" id="avatar">G</div><div><b id="sideName">Guest</b><small id="sideRole">Belum masuk</small></div></div><button class="nav-item" id="authBtn"><span>⇥</span> Masuk / Daftar</button></div>
+  </aside>
+  <main class="content">
+    <section class="page active" id="page-home">
+      <div class="eyebrow">YOUR DIGITAL WORKSPACE</div><h1>Bangun sesuatu yang <span class="gradient-text">hebat.</span></h1>
+      <p class="lead">Satu ruang untuk utilitas developer, pemeriksaan data publik, dan pengelolaan project.</p>
+      <div class="hero-card glass"><div><span class="pill"><i></i> WORKSPACE READY</span><h2 id="heroName">Selamat datang di DevHub.</h2><p>Mulai dari tools harian sampai pengelolaan project, semuanya ada dalam satu tempat.</p><button class="btn btn-primary" data-go="tools">Jelajahi tools <span>→</span></button></div><div class="orb"><div class="orb-core">D</div></div></div>
+      <div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h2>Akses cepat</h2></div><button class="text-btn" data-go="tools">Lihat semua →</button></div>
+      <div class="quick-grid">
+        <button class="quick glass" data-tool="password"><span class="quick-icon">⌁</span><b>Password generator</b><small>Buat kata sandi acak</small></button>
+        <button class="quick glass" data-tool="json"><span class="quick-icon">{} </span><b>JSON formatter</b><small>Rapikan data JSON</small></button>
+        <button class="quick glass" data-tool="hash"><span class="quick-icon">#</span><b>Hash generator</b><small>SHA-256 dan lainnya</small></button>
+        <button class="quick glass" data-tool="url"><span class="quick-icon">↗</span><b>URL inspector</b><small>Bedah struktur tautan</small></button>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">OVERVIEW</div><h2>Workspace kamu</h2></div></div>
+      <div class="metric-grid"><div class="metric glass"><small>Status akun</small><strong id="accountStatus">Guest</strong><span>Identitas workspace</span></div><div class="metric glass"><small>Tema aktif</small><strong id="themeStatus">Violet</strong><span>Personalisasi tampilan</span></div><div class="metric glass"><small>Tools tersedia</small><strong>24</strong><span>Utilitas dalam satu panel</span></div></div>
+    </section>
+
+    <section class="page" id="page-tools">
+      <div class="eyebrow">TOOLBOX / 01</div><h1>Tools <span class="gradient-text">center.</span></h1><p class="lead">Kumpulan utilitas praktis untuk aktivitas web, coding, dan pemeriksaan data publik.</p>
+      <div class="tool-layout"><div class="tool-list glass" id="toolList">
+        <input id="toolSearch" class="search" placeholder="Cari tools..." autocomplete="off">
+        <div class="tool-category">DEVELOPER</div>
+        <button class="tool-link selected" data-tool="password">Password generator <span>↗</span></button>
+        <button class="tool-link" data-tool="hash">Hash generator <span>↗</span></button>
+        <button class="tool-link" data-tool="json">JSON formatter <span>↗</span></button>
+        <button class="tool-link" data-tool="base64">Base64 encode/decode <span>↗</span></button>
+        <button class="tool-link" data-tool="uuid">UUID generator <span>↗</span></button>
+        <button class="tool-link" data-tool="regex">Regex tester <span>↗</span></button>
+        <button class="tool-link" data-tool="timestamp">Timestamp converter <span>↗</span></button>
+        <button class="tool-link" data-tool="urlencode">URL encode/decode <span>↗</span></button>
+        <button class="tool-link" data-tool="word">Word counter <span>↗</span></button>
+        <button class="tool-link" data-tool="case">Text case converter <span>↗</span></button>
+        <button class="tool-link" data-tool="color">Color converter <span>↗</span></button>
+        <button class="tool-link" data-tool="contrast">Contrast checker <span>↗</span></button>
+        <button class="tool-link" data-tool="markdown">Markdown preview <span>↗</span></button>
+        <button class="tool-link" data-tool="csv">CSV preview <span>↗</span></button>
+        <button class="tool-link" data-tool="calc">Calculator <span>↗</span></button>
+        <button class="tool-link" data-tool="diff">Text compare <span>↗</span></button>
+        <div class="tool-category">PUBLIC OSINT</div>
+        <button class="tool-link" data-tool="ip">Public IP lookup <span>↗</span></button>
+        <button class="tool-link" data-tool="dns">DNS lookup <span>↗</span></button>
+        <button class="tool-link" data-tool="domain">Domain info <span>↗</span></button>
+        <button class="tool-link" data-tool="headers">HTTP headers <span>↗</span></button>
+        <button class="tool-link" data-tool="robots">Robots.txt viewer <span>↗</span></button>
+        <button class="tool-link" data-tool="sitemap">Sitemap viewer <span>↗</span></button>
+        <button class="tool-link" data-tool="linkcheck">Link checker <span>↗</span></button>
+        <div class="tool-category">MEDIA LINKS</div>
+        <button class="tool-link" data-tool="media">TikTok / YouTube link helper <span>↗</span></button>
+      </div><div class="tool-workspace glass"><div class="tool-work-head"><div><div class="eyebrow" id="toolGroup">DEVELOPER UTILITY</div><h2 id="toolTitle">Password generator</h2></div><span class="tool-symbol" id="toolSymbol">⌁</span></div><p class="tool-desc" id="toolDesc">Buat kata sandi acak langsung di browser.</p><div id="toolFields"></div><div class="tool-output" id="toolOutput">Hasil akan muncul di sini.</div><div class="tool-foot"><span>DEVHUB TOOLKIT</span><span>Proses lokal kecuali tool jaringan</span></div></div></div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <div class="eyebrow">ACCOUNT / SETTINGS</div><h1>Profil <span class="gradient-text">saya.</span></h1><p class="lead">Atur identitas dan tampilan workspace kamu.</p>
+      <div class="profile-grid"><div class="profile-card glass"><div class="avatar big" id="profileAvatar">G</div><h2 id="profileHeading">Guest user</h2><p class="muted" id="profileHandle">Belum masuk</p><span class="pill">PERSONAL WORKSPACE</span></div>
+      <form class="settings-card glass" id="profileForm"><h2>Informasi profil</h2><label>Nama tampilan<input id="displayName" maxlength="48" placeholder="Nama kamu"></label><label>Username<input id="username" disabled placeholder="Masuk untuk melihat username"></label><label>Gaya warna website<select id="theme"><option value="violet">Violet night</option><option value="ocean">Ocean blue</option><option value="emerald">Emerald</option><option value="sunset">Sunset</option><option value="mono">Monochrome</option></select></label><button class="btn btn-primary" type="submit">Simpan perubahan</button><p class="form-note" id="profileMsg"></p><div class="danger-zone"><h3>Zona akun</h3><p>Keluar dari sesi workspace pada perangkat ini.</p><button type="button" class="btn btn-danger" id="logoutBtn">Logout</button></div></form></div>
+    </section>
+
+    <section class="page" id="page-suggest">
+      <div class="eyebrow">COMMUNITY / FEEDBACK</div><h1>Punya <span class="gradient-text">saran?</span></h1><p class="lead">Masukan kamu akan masuk ke developer panel untuk ditinjau.</p>
+      <form class="feedback-card glass" id="suggestForm"><div class="feedback-icon">✧</div><h2>Kirim feedback</h2><p class="muted">Ceritakan ide fitur, laporan bug, atau hal yang bisa kami tingkatkan.</p><label>Kategori<select id="suggestCategory"><option>Ide fitur baru</option><option>Perbaikan bug</option><option>Tampilan & pengalaman</option><option>Keamanan</option><option>Lainnya</option></select></label><label>Isi saran<textarea id="suggestBody" required maxlength="1200" placeholder="Tulis saran kamu di sini..."></textarea></label><button class="btn btn-primary" type="submit">Kirim saran <span>→</span></button><p class="form-note" id="suggestMsg"></p></form>
+      <div class="notice glass"><b>Privasi feedback</b><p>Saran dikaitkan dengan akun yang sedang masuk. Jangan sertakan password, kode OTP, atau data pribadi sensitif.</p></div>
+    </section>
+    <footer>DEVHUB.PRO <span>·</span> Built for curious minds.</footer>
+  </main>
+</div>
+
+<dialog id="authDialog" class="auth-dialog glass"><form id="authForm"><button type="button" class="close-dialog" id="closeAuth">×</button><div class="eyebrow">WELCOME BACK</div><h2 id="authTitle">Masuk ke DevHub</h2><p class="muted" id="authSub">Lanjutkan ke workspace kamu.</p><div class="auth-tabs"><button type="button" class="active" data-auth="login">Masuk</button><button type="button" data-auth="register">Daftar</button></div><label>Username<input id="authUser" required minlength="3" maxlength="20" autocomplete="username"></label><label>Password<input id="authPass" type="password" required minlength="10" maxlength="100" autocomplete="current-password"></label><button class="btn btn-primary full" id="authSubmit">Masuk</button><p class="form-note" id="authMsg"></p></form></dialog>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>
